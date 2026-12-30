@@ -12,7 +12,7 @@ const dataProfil = {
                     { "title": "Tentang", "url": "tentang.html" },
                     { "title": "Hubungi Saya", "url": "kontak.html" },
                     { "title": "InuuTyzDev Provider-Api (Popular Project)", "url": "https://api.inuutyz.web.id" }, 
-                    
+                    { "title": "NMT manager Next Gen", "url": "nmt.html" }, 
                     { "title": "List Project Website", "url": "proyek.html" }, 
                     { "title": "Marketplace", "url": "https://digital-market.inuu.my.id" },
                 ], 
