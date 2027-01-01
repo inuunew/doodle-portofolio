@@ -188,7 +188,7 @@ function tambahan(judul, data) {
   return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">${judul}</h2><div class="grid g3">${data.map(([t,d],i) => `<article class="card"><div class="card-body"><span class="chip ${w[i]}" style="align-self:flex-start">${i+1}</span><h3>${t}</h3><p class="muted">${d}</p></div></article>`).join('')}</div></div></section>`;
 }
 function faktaSingkat() {
-  const f = [['Sekolah','SMPN 1 Anjatan (kelas 9)'],['Domisili','Jawa Barat'],['Pengalaman','2+ tahun'],['Andalan','HTML · JavaScript · Node.js']];
+  const f = [['Sekolah','SMPN 1 Anjatan (kelas 9)'], ['Nama asli', 'Ibnu Choirul Azzam'],['Domisili','Jawa Barat'],['Pengalaman','2+ tahun']];
   return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Fakta Singkat</h2><div class="card"><div class="card-body">${f.map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:1rem"><span class="muted">${k}</span><b style="text-align:right">${v}</b></div>`).join('')}</div></div></div></section>`;
 }
 const blokBaru = () => tambahan('Yang Bisa Saya Buatkan', [['Website & Landing Page','Profil, portofolio, dan halaman usaha.'],['Aplikasi Web & API','Dashboard dan layanan dengan data sendiri.'],['Bot & Otomasi','Form website yang tersambung ke Telegram.']])
@@ -215,7 +215,7 @@ function viewTentang() {
       <div class="kartu" id="kartu"></div>
       <div style="display:flex;flex-direction:column;gap:1.5rem">
         <span class="chip lemon" style="align-self:flex-start">Full Stack Developer</span>
-        <h1 style="font-size:var(--fs-h2)">Membangun dari Depan sampai Belakang bersama <span class="mark">InuuTyzDev</span></h1>
+        <h1 style="font-size:var(--fs-h2);margin-top:-.75rem"><span class="mark">InuuTyzDev</span></h1>
         <p class="lead">Saya <strong style="color:var(--ink)">InuuTyzDev</strong>, full stack developer yang mengubah ide menjadi aplikasi yang benar-benar bisa dipakai, mulai dari tampilan, logika server, API, sampai online.</p>
         <p class="muted" style="max-width:62ch">Di sisi frontend saya merancang antarmuka yang cepat dan nyaman di HP. Di sisi backend saya menyusun API dan alur data yang rapi. Setiap proyek adalah kesempatan untuk belajar, memperbaiki, lalu merilis versi yang lebih baik, mengikuti era baru dalam pengembangan web.</p>
         <div><a href="#/kontak" class="btn btn-primary"><i class="fas fa-bolt"></i>Hubungi Saya</a></div>
