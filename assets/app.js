@@ -435,7 +435,7 @@ function wireKontak() {
     $('opsiWa')?.remove();
     // Muncul hanya kalau environment Telegram belum diisi
     const tawarkanWa = () => {
-      const teks = `Halo InuuTyzDev, saya ${nama}.\nEmail: ${email}\n\n${pesan}`;
+      const teks = `Halo InuuTyzDev! 👋\nSaya ${nama}, tertarik membahas proyek bersama Anda.\n\n*Kontak saya*\n• Nama: ${nama}\n• Email: ${email}\n\n*Gambaran proyek*\n${pesan}\n\nApakah Anda setuju dengan gambaran yang saya kirim dan mau bekerja sama? Terima kasih 🙏`;
       const box = document.createElement('div');
       box.id = 'opsiWa';
       box.setAttribute('role', 'dialog');
