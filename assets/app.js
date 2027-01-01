@@ -16,10 +16,10 @@ function setTheme(theme) {
   document.querySelectorAll('.theme-icon').forEach(i => i.className = 'theme-icon ' + (dark ? 'fas fa-sun' : 'fas fa-moon'));
   const pic = $('profilePic');
   if (pic) pic.src = dataProfil.profile.image[dark ? 'dark' : 'light'];
-  try { localStorage.setItem('theme', theme); } catch (e) {}
+  try { localStorage.setItem('tema-v2', theme); } catch (e) {}
 }
 function currentTheme() {
-  try { return localStorage.getItem('theme') || 'light'; } catch (e) { return 'light'; }
+  try { return localStorage.getItem('tema-v2') || 'dark'; } catch (e) { return 'dark'; }
 }
 document.querySelectorAll('.theme-btn').forEach(b =>
   b.addEventListener('click', () => setTheme(root.classList.contains('dark') ? 'light' : 'dark')));
@@ -59,7 +59,7 @@ function setActive(key) {
 
 /* ================================ VIEW ================================ */
 const LINK_ICONS = ['fa-user', 'fa-envelope', 'fa-plug', 'fa-play', 'fa-folder-open', 'fa-store'];
-const PAGE_LINK = /^(tentang|kontak|proyek|blog)\.html$/;
+const PAGE_LINK = /^(tentang|kontak|proyek|blog|popular)\.html$/;
 
 function viewHome() {
   const d = dataProfil;
@@ -70,13 +70,13 @@ function viewHome() {
     const m = l.title.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
     const title = m ? m[1] : l.title;
     if (i < 2) return `<a href="${href}" class="card hover link half${i === 0 ? ' main' : ''}"${ext}>${title}</a>`;
-    return `<a href="${href}" class="card hover link"${ext}><span class="ic"><i class="fas ${LINK_ICONS[i] || 'fa-link'}"></i></span><span class="txt">${title}${m ? `<br><span class="badge">${m[2]}</span>` : ''}</span></a>`;
+    return `<a href="${href}" class="card hover link"${ext}><span class="ic"><i class="fas ${l.url === 'popular.html' ? 'fa-fire' : LINK_ICONS[i] || 'fa-link'}"></i></span><span class="txt">${title}${m ? `<br><span class="badge">${m[2]}</span>` : ''}</span></a>`;
   }).join('');
   return `<section class="home">
     <div class="avatar-wrap"><div class="avatar"><img src="${d.profile.image[currentTheme()]}" alt="Foto profil ${d.profile.name}" id="profilePic"></div></div>
     <span class="chip lemon">👋 Halo, saya</span>
     <h1>${d.profile.name}</h1>
-    <div class="role"><span class="chip">Digital Conceptor</span><span class="chip mint">AI-Assisted Developer</span></div>
+    <div class="role"><span class="chip">Full Stack Developer</span><span class="chip mint">Era Baru Digital</span></div>
     <p class="bio">${d.profile.bio}</p>
     <nav class="links" aria-label="Tautan utama">${links}</nav>
     <footer class="small muted" style="font-weight:600">&copy; ${new Date().getFullYear()} INUU OFFICIAL</footer>
@@ -86,7 +86,7 @@ function viewHome() {
 const SKILLS = [
   ['fa-laptop-code', 'Frontend', 'Membangun antarmuka yang responsif, interaktif, dan ramah pengguna.', ['HTML5', 'JS', 'Tailwind'], 'lemon'],
   ['fa-server', 'Backend', 'Merancang sisi server, API, dan manajemen database yang handal.', ['Node.js', 'PHP', 'MySQL'], 'mint'],
-  ['fa-brain', 'AI Integration', 'Memanfaatkan kecerdasan buatan untuk merancang kode secara efisien.', ['Prompting', 'Gemini AI'], 'coral'],
+  ['fa-brain', 'Teknologi Terbaru', 'Memanfaatkan teknologi terbaru untuk bekerja lebih efisien.', ['Inovasi', 'Efisiensi'], 'coral'],
   ['fa-object-group', 'UI/UX Design', 'Merancang pengalaman pengguna intuitif dan visual yang estetik.', ['Wireframe', 'Figma'], 'lemon'],
   ['fa-rocket', 'Deployment', 'Meluncurkan aplikasi ke internet secara efisien dan cepat.', ['Vercel', 'Hosting'], 'mint'],
   ['fa-paper-plane', 'Automation', 'Mengotomatisasi form website dengan integrasi bot secara real-time.', ['Telegram API', 'Webhook'], 'coral'],
@@ -94,10 +94,12 @@ const SKILLS = [
   ['fa-tools', 'Tools & Lainnya', 'Peralatan pendukung untuk alur kerja dan produktivitas maksimal.', ['Git', 'VS Code'], 'mint'],
 ];
 
+const tandaPopuler = p => p.popular ? '<div class="tanda"><span class="t-kilat"><i class="fas fa-bolt"></i>Kilat</span><span class="t-biru"><i class="fas fa-circle-check"></i>Terverifikasi</span><span class="t-api"><i class="fas fa-fire"></i>Popular</span></div>' : '';
 const proyekCard = (p, tall) => `
   <article class="card hover">
-    <div class="card-banner" style="background-color:${p.warna};${tall ? 'min-height:220px' : ''}"><span class="tag">${p.layanan}</span><span>${p.nama}</span></div>
+    <div class="card-banner" style="background-color:${p.warna};${p.gambar ? `background-image:url('${p.gambar}');background-size:cover;background-position:center;` : ''}${tall ? 'min-height:220px' : ''}"><span class="tag">${p.layanan}</span><span>${p.nama}</span></div>
     <div class="card-body">
+      ${tandaPopuler(p)}
       <div class="meta"><span>${p.tanggal}</span><span>${p.klien}</span></div>
       ${tall ? `<h3>${p.nama}</h3>` : ''}
       <p class="muted clamp-3 grow">${p.deskripsi}</p>
@@ -107,7 +109,7 @@ const proyekCard = (p, tall) => `
 
 const blogCard = (p, tall) => `
   <article class="card hover">
-    <div class="card-banner" style="background-color:${p.warna};${tall ? 'min-height:220px' : ''}"><span class="tag">${p.kategori}</span><span>${p.judulBanner}</span></div>
+    <div class="card-banner" style="background-color:${p.warna};${p.gambar ? `background-image:url('${p.gambar}');background-size:cover;background-position:center;` : ''}${tall ? 'min-height:220px' : ''}"><span class="tag">${p.kategori}</span><span>${p.judulBanner}</span></div>
     <div class="card-body">
       <div class="meta"><span>${p.tanggal}</span><span>${p.durasi}</span></div>
       <h3${tall ? '' : ' style="font-size:1.35rem"'}>${p.judulArtikel}</h3>
@@ -128,7 +130,7 @@ function wireSliders() {
 
 // UBAH SESUAI KONDISI ASLI: linimasa
 const LINIMASA = [
-  ['2025', 'Mulai membangun web', 'Belajar merancang website dengan bantuan AI.'],
+  ['2025', 'Mulai membangun web', 'Belajar merancang website dengan memanfaatkan teknologi terbaru.'],
   ['2026', 'Proyek & klien', 'Mengerjakan 25+ proyek dan melayani 20+ klien.'],
   ['Sekarang', 'Terus bereksperimen', 'Membangun tools yang bisa langsung dipakai di browser.'],
 ];
@@ -140,10 +142,9 @@ const fotoSertifikat = s => s.gambar
 function viewSertifikat() {
   if (typeof databaseSertifikat === 'undefined' || !databaseSertifikat.length) return '';
   const cards = databaseSertifikat.map((s, i) => `
-    <article class="card keahlian-item"><div class="card-body">
+    <article class="card keahlian-item" data-lihat="${i}" tabindex="0"><div class="card-body">
       <div class="sert-bingkai">${fotoSertifikat(s)}</div>
       <h3 class="grow">${s.judul}</h3>
-      <button type="button" class="btn btn-block" data-lihat="${i}"><i class="fas fa-eye"></i> Preview</button>
     </div></article>`).join('');
   return `
   <section class="section" style="padding-bottom:0"><div class="wrap">
@@ -164,28 +165,41 @@ function viewSertifikat() {
 function wireSertifikat() {
   const dialog = document.querySelector('.sert-dialog');
   if (!dialog) return;
-  document.querySelectorAll('[data-lihat]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-lihat]').forEach(b => {
+    let awalX = 0;
+    b.addEventListener('pointerdown', e => { awalX = e.clientX; });
+    b.addEventListener('keydown', e => { if (e.key === 'Enter') b.click(); });
+    b.addEventListener('click', e => {
+    if (e.detail && Math.abs(e.clientX - awalX) > 10) return; // itu geseran, bukan ketukan
     // kartu samping: ketukan pertama hanya memindahkannya ke tengah
-    if (b.closest('.keahlian-item').dataset.jarak !== '0') return;
+    if (b.dataset.jarak !== '0') return;
     const s = databaseSertifikat[b.dataset.lihat];
     dialog.querySelector('.sert-bingkai').innerHTML = fotoSertifikat(s);
     dialog.querySelector('p').innerHTML = `<b>${s.judul}</b>` + (s.tautan ? `<br><a href="${s.tautan}" target="_blank" rel="noopener">Verifikasi sertifikat</a>` : '');
     dialog.showModal();
-  }));
+  }, true); // capture: dicek sebelum carousel memindahkan kartu
+  });
   dialog.querySelector('.sert-tutup').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); }); // ketuk luar untuk tutup
 }
 
+function tambahan(judul, data) {
+  const w = ['lemon','mint','coral','lemon'];
+  return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">${judul}</h2><div class="grid g3">${data.map(([t,d],i) => `<article class="card"><div class="card-body"><span class="chip ${w[i]}" style="align-self:flex-start">${i+1}</span><h3>${t}</h3><p class="muted">${d}</p></div></article>`).join('')}</div></div></section>`;
+}
 function faktaSingkat() {
-  const f = [['Nama','Ibnu Choirul Azzam'],['Umur','15 tahun'],['Sekolah','SMPN 1 Anjatan (kelas 9)'],['Domisili','Jawa Barat'],['Pengalaman','1+ tahun'],['Andalan','HTML · JavaScript · AI']];
+  const f = [['Sekolah','SMPN 1 Anjatan (kelas 9)'],['Domisili','Jawa Barat'],['Pengalaman','2+ tahun'],['Andalan','HTML · JavaScript · Node.js']];
   return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Fakta Singkat</h2><div class="card"><div class="card-body">${f.map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:1rem"><span class="muted">${k}</span><b style="text-align:right">${v}</b></div>`).join('')}</div></div></div></section>`;
 }
+const blokBaru = () => tambahan('Yang Bisa Saya Buatkan', [['Website & Landing Page','Profil, portofolio, dan halaman usaha.'],['Aplikasi Web & API','Dashboard dan layanan dengan data sendiri.'],['Bot & Otomasi','Form website yang tersambung ke Telegram.']])
+  + tambahan('Kenapa Saya', [['Cepat','Memanfaatkan teknologi terbaru, ide cepat jadi.'],['Rapi di HP','Tampilan nyaman di semua ukuran layar.'],['Enak Diajak Diskusi','Progres dikabari, revisi dibicarakan.']])
+  + tambahan('Cara Kerja', [['Ngobrol','Ceritakan ide dan kebutuhanmu.'],['Rencana','Susun fitur, tampilan, dan jadwal.'],['Bangun','Dikerjakan bertahap dengan update.'],['Rilis','Website online dan siap dipakai.']]);
 function barisLogo(d, balik) {
   const isi = d.map(([ic,t,c]) => `<span class="logo-item"><i class="${ic}" style="color:${c}"></i>${t}</span>`).join('').repeat(2);
   return `<div class="logo-jalan"><div class="logo-rel${balik ? ' balik' : ''}">${isi}${isi}</div></div>`;
 }
 function riwayat(judul, data) {
-  return `<section class="section" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">${judul}</h2><div class="grid g3">${data.map(([w,n,d,url]) => `<article class="card"><div class="card-body"><span class="chip lemon" style="align-self:flex-start">${w}</span><h3>${n}</h3><p class="muted">${d}</p>${url ? `<a class="btn btn-coral" href="${url}" target="_blank" rel="noopener" style="align-self:flex-start">Website Kelas 9G</a>` : ''}</div></article>`).join('')}</div></div></section>`;
+  return `<section class="section" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">${judul}</h2><div class="grid g3">${data.map(([w,n,d]) => `<article class="card"><div class="card-body"><span class="chip lemon" style="align-self:flex-start">${w}</span><h3>${n}</h3><p class="muted">${d}</p></div></article>`).join('')}</div></div></section>`;
 }
 function viewTentang() {
   const skills = SKILLS.map(([ic, t, d, chips, col]) => `
@@ -200,23 +214,23 @@ function viewTentang() {
     <div class="wrap" style="display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
       <div class="kartu" id="kartu"></div>
       <div style="display:flex;flex-direction:column;gap:1.5rem">
-        <span class="chip lemon" style="align-self:flex-start">Era Baru Development</span>
-        <h1 style="font-size:var(--fs-h2)">Cerdas Berinovasi dengan <span class="mark">InuuTyzDev</span></h1>
-        <p class="lead">Selama 1 tahun terakhir, saya telah membuktikan bahwa kreativitas tidak memiliki batas. Sebagai sosok di balik <strong style="color:var(--ink)">InuuTyzDev</strong>, saya menggabungkan visi manusia dengan kekuatan kecerdasan buatan untuk membangun solusi digital yang cepat, tepat, dan fungsional.</p>
-        <p class="muted" style="max-width:62ch">Saya percaya bahwa masa depan pengembangan web terletak pada kolaborasi. Dengan dukungan teknologi AI terbaru, saya mampu mengeksekusi berbagai proyek—dari profil perusahaan hingga aplikasi web—dengan efisiensi tinggi, memastikan setiap baris kode bekerja optimal untuk kebutuhan Anda.</p>
+        <span class="chip lemon" style="align-self:flex-start">Full Stack Developer</span>
+        <h1 style="font-size:var(--fs-h2)">Membangun dari Depan sampai Belakang bersama <span class="mark">InuuTyzDev</span></h1>
+        <p class="lead">Saya <strong style="color:var(--ink)">InuuTyzDev</strong>, full stack developer yang mengubah ide menjadi aplikasi yang benar-benar bisa dipakai, mulai dari tampilan, logika server, API, sampai online.</p>
+        <p class="muted" style="max-width:62ch">Di sisi frontend saya merancang antarmuka yang cepat dan nyaman di HP. Di sisi backend saya menyusun API dan alur data yang rapi. Setiap proyek adalah kesempatan untuk belajar, memperbaiki, lalu merilis versi yang lebih baik, mengikuti era baru dalam pengembangan web.</p>
         <div><a href="#/kontak" class="btn btn-primary"><i class="fas fa-bolt"></i>Hubungi Saya</a></div>
       </div>
     </div>
   </section>
-  <section style="padding-bottom:clamp(3rem,6vw,5rem)"><div class="wrap grid g3">${stat('25+', 'Proyek', 'lemon')}${stat('1+', 'Tahun', 'mint')}${stat('20+', 'Klien', 'coral')}</div></section>
+  <section style="padding-bottom:clamp(3rem,6vw,5rem)"><div class="wrap stat-baris">${stat('25+', 'Proyek', 'lemon')}${stat('2+', 'Tahun', 'mint')}${stat('20+', 'Klien', 'coral')}</div></section>
   ${faktaSingkat()}
-  <section class="section" style="padding-top:0;text-align:center"><h2 style="font-size:1rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.5rem">Keahlian &amp; Teknologi</h2>${barisLogo([['fab fa-html5','HTML','#e34f26'],['fab fa-css3-alt','CSS','#1572b6'],['fab fa-js','JavaScript','#c9a800'],['fab fa-node-js','Node.js','#3c873a'],['fab fa-npm','npm','#cb3837']])}${barisLogo([['fab fa-git-alt','Git','#f05032'],['fab fa-github','GitHub','var(--ink)'],['fab fa-android','Android','#2fb86a'],['fab fa-telegram','Telegram','#229ed9'],['fas fa-cloud','Cloudflare','#f38020']], true)}</section>
+  <section class="section" style="padding-top:0;text-align:center"><div class="wrap"><h2>Keahlian &amp; Teknologi</h2><div id="system" role="img" aria-label="Bola dunia yang dikelilingi: HTML, CSS, JavaScript, Node.js, npm, Git, GitHub, Android, Telegram, Cloudflare, Vercel"></div></div></section>
   
-  ${riwayat('Pendidikan', [['Kelas 9','SMPN 1 Anjatan','Sekolah Menengah Pertama, masih menempuh pendidikan.','https://9g.nesan.web.id']])}
-  <section class="section" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Organisasi &amp; Kepanitiaan</h2><div class="card"><div class="card-body">${[['Anggota','OSIS','Anggota Organisasi Siswa Intra Sekolah.'],['Panitia','Spirit of Nesan','Acara yang dikunjungi siswa, wali murid, alumni, dan masyarakat setempat.'],['Panitia','Orbit Battle','Terlibat di Season 1 dan Season 2.'],['Panitia','Maulid Nabi','Panitia peringatan Maulid Nabi Muhammad SAW.']].map(([w,n,d],i) => `<div style="${i ? 'border-top:1px solid;padding-top:1rem;' : ''}"><span class="chip lemon">${w}</span><h3 style="margin:.6rem 0 .3rem">${n}</h3><p class="muted">${d}</p></div>`).join('')}</div></div></div></section>
+  ${riwayat('Pendidikan', [['Kelas 9','SMPN 1 Anjatan','Sekolah Menengah Pertama, masih menempuh pendidikan.']])}
+  <section class="section" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Organisasi &amp; Kepanitiaan</h2><div class="tumpuk">${[['Anggota','OSIS','Anggota Organisasi Siswa Intra Sekolah.'],['Panitia','Spirit of Nesan','Acara yang dikunjungi siswa, wali murid, alumni, dan masyarakat setempat.'],['Panitia','Orbit Battle','Terlibat di Season 1 dan Season 2.'],['Panitia','Maulid Nabi','Panitia peringatan Maulid Nabi Muhammad SAW.']].map(([w,n,d], i) => `<article class="card tumpuk-kartu" style="--i:${i}"><div class="card-body"><span class="chip">${w}</span><h3>${n}</h3><p class="muted">${d}</p></div></article>`).join('')}</div></div></section>
   <section class="section"><div class="wrap">
     <h2 style="margin-bottom:1.5rem">Perjalanan</h2>
-    <ol class="linimasa">${LINIMASA.map(([w, t, d]) => `<li><article class="card"><div class="card-body"><span class="chip lemon" style="align-self:flex-start">${w}</span><h3>${t}</h3><p class="muted">${d}</p></div></article></li>`).join('')}</ol>
+    <ol class="linimasa">${LINIMASA.map(([w, t, d], i) => `<li style="--i:${i}"><article class="card"><div class="card-body"><span class="chip lemon" style="align-self:flex-start">${w}</span><h3>${t}</h3><p class="muted">${d}</p></div></article></li>`).join('')}</ol>
   </div></section>
   ${viewSertifikat()}
   <section class="section" style="padding-top:0"><div class="wrap">
@@ -264,8 +278,20 @@ function wireCarousel(box) {
   tampilkan(0);
 }
 
+function rapikanGaris() {
+  const ol = document.querySelector('.linimasa');
+  if (!ol || !ol.children.length) return;
+  const awal = ol.firstElementChild.getBoundingClientRect().top;
+  const akhir = ol.lastElementChild.getBoundingClientRect().top;
+  ol.style.setProperty('--atas', awal - ol.getBoundingClientRect().top + 26 + 'px');
+  ol.style.setProperty('--tinggi', Math.max(0, akhir - awal) + 'px');
+}
+addEventListener('scroll', rapikanGaris, { passive: true });
+addEventListener('resize', rapikanGaris);
 function wireLinimasa() {
   const items = document.querySelectorAll('.linimasa li');
+  items.forEach(li => li.addEventListener('transitionend', rapikanGaris));
+  requestAnimationFrame(rapikanGaris);
   if (!('IntersectionObserver' in window)) { items.forEach(li => li.classList.add('tampil')); return; }
   const io = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('tampil'); io.unobserve(e.target); }
@@ -290,7 +316,7 @@ function wireList(data, match, card) {
   const q = $('q'), list = $('list'), empty = $('empty');
   const draw = () => {
     const v = q.value.toLowerCase();
-    const rows = data.filter(p => (cat === 'Semua' || p.kategori === cat) && match(p, v));
+    const rows = data.filter(p => (cat === 'Popular' ? p.popular : !p.popular && (cat === 'Semua' || p.kategori === cat)) && match(p, v));
     empty.style.display = rows.length ? 'none' : 'block';
     list.innerHTML = rows.map(p => card(p, true)).join('');
   };
@@ -313,12 +339,12 @@ function viewDetail(m) {
     <div style="display:flex;flex-direction:column;gap:1.2rem;max-width:820px;margin-bottom:3rem"><span class="chip lemon" style="align-self:flex-start">${p.layanan}</span><h1 style="font-size:var(--fs-h1)">${p.nama}</h1></div>
     <div class="card" style="box-shadow:var(--shadow-lg);border-radius:28px;margin-bottom:3rem">
       <div style="display:flex;gap:.5rem;padding:.9rem 1.2rem;background:var(--card);border-bottom:2px solid var(--line)">${dot('#ff6b6b')}${dot('#ffd84d')}${dot('#3ddbb0')}</div>
-      <div class="card-banner" style="background-color:${p.warna};min-height:clamp(220px,36vw,380px);border-bottom:0;font-size:clamp(2rem,5vw,3.5rem)">${p.nama}</div>
+      <div class="card-banner" style="background-color:${p.warna};${p.gambar ? `background-image:url('${p.gambar}');background-size:cover;background-position:center;` : ''}min-height:clamp(220px,36vw,380px);border-bottom:0;font-size:clamp(2rem,5vw,3.5rem)">${p.nama}</div>
     </div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start">
       <section style="display:flex;flex-direction:column;gap:1.2rem">
         <h2 style="font-size:var(--fs-h3)">Tentang proyek</h2><p class="lead">${p.deskripsi}</p>
-        <div><a href="${p.linkPreview}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i>Buka Aplikasi Web</a></div>
+        <div>${p.linkPreview === 'maintenance' ? '<span class="btn" aria-disabled="true"><i class="fas fa-screwdriver-wrench"></i>maintenance</span>' : `<a href="${p.linkPreview}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i>Buka Aplikasi Web</a>`}</div>
       </section>
       <div style="display:flex;flex-direction:column;gap:2rem">
         <div class="card"><div class="card-body" style="gap:1.2rem">${info('Klien', p.klien)}${info('Tanggal', p.tanggal)}${info('Layanan', p.layanan)}</div></div>
@@ -339,7 +365,7 @@ function viewArtikel(m) {
       <h1 style="font-size:var(--fs-h2)">${p.judulArtikel}</h1>
       <div class="meta"><span>Oleh InuuTyzDev</span><span>${p.tanggal}</span><span>${p.durasi}</span></div>
     </div>
-    <div class="card-banner" style="background-color:${p.warna};border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);min-height:clamp(200px,34vw,340px);font-size:clamp(1.8rem,4vw,3rem);margin-bottom:3rem">${p.judulBanner}</div>
+    <div class="card-banner" style="background-color:${p.warna};${p.gambar ? `background-image:url('${p.gambar}');background-size:cover;background-position:center;` : ''}border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow-lg);min-height:clamp(200px,34vw,340px);font-size:clamp(1.8rem,4vw,3rem);margin-bottom:3rem">${p.judulBanner}</div>
     <article>
       <p style="font-size:1.35rem;line-height:1.7;font-weight:600;border-left:6px solid var(--indigo);padding-left:1.2rem;margin-bottom:2.5rem">${p.deskripsi}</p>
       <div class="artikel-body">${p.isi}</div>
@@ -403,17 +429,15 @@ function wireKontak() {
   const form = $('formKontak');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (typeof TELEGRAM_CONFIG === 'undefined') { toast('Konfigurasi Telegram (api/api.js) tidak ditemukan.', 'gagal'); return; }
     const nama = $('nama').value, email = $('email').value, pesan = $('pesan').value;
     if (!nama || !email || !pesan) { toast('Mohon isi semua kolom!', 'gagal'); return; }
-    const text = `<b>📩 Pesan Baru dari Portofolio</b>\n\n<b>👤 Nama:</b> ${nama}\n<b>📧 Email:</b> ${email}\n<b>💬 Pesan:</b>\n${pesan}`;
-    const btn = this.querySelector('button'), label = btn.innerText;
+        const btn = this.querySelector('button'), label = btn.innerText;
     btn.innerText = 'Mengirim...'; btn.disabled = true;
-    fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.TOKEN}/sendMessage`, {
+    fetch('/api/kontak', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: TELEGRAM_CONFIG.CHAT_ID, text, parse_mode: 'HTML' })
+      body: JSON.stringify({ nama, email, pesan })
     })
-      .then(r => { if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); } else toast('Gagal mengirim. Pastikan konfigurasi di api/api.js sudah benar.', 'gagal'); })
+      .then(r => { if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); } else toast('Gagal mengirim. Pastikan variabel Telegram di Vercel sudah benar.', 'gagal'); })
       .catch(err => { console.error('Error:', err); toast('Terjadi kesalahan koneksi.', 'gagal'); })
       .finally(() => { btn.innerText = label; btn.disabled = false; });
   });
@@ -425,10 +449,11 @@ function notFound(msg, href, label) {
 
 /* ================================ ROUTER ================================ */
 const ROUTES = [
+  { re: /^\/popular$/, nav: 'proyek', title: 'Popular Project | InuuTyzDev', render: () => `<section class="section"><div class="wrap"><h1 style="font-size:var(--fs-h2);margin-bottom:1.5rem">Popular Project</h1><div class="grid g3">${databaseProyek.filter(p => p.popular).map(p => proyekCard(p, false)).join('')}</div></div></section>` },
   { re: /^\/$/, nav: 'home', home: true, title: 'InuuTyzDev - Portfolio', render: viewHome },
-  { re: /^\/tentang$/, nav: 'tentang', title: 'Tentang Saya | InuuTyzDev', render: viewTentang, after: () => { wireSliders(); wireKartu(); document.querySelectorAll('.keahlian').forEach(wireCarousel); wireSertifikat(); wireLinimasa(); } },
+  { re: /^\/tentang$/, nav: 'tentang', title: 'Tentang Saya | InuuTyzDev', render: viewTentang, after: () => { wireOrbit(); wireSliders(); wireKartu(); document.querySelectorAll('.keahlian').forEach(wireCarousel); wireSertifikat(); wireLinimasa(); } },
   { re: /^\/proyek$/, nav: 'proyek', title: 'Semua Proyek | InuuTyzDev',
-    render: () => viewList({ title: 'Semua Proyek', lead: 'Kumpulan proyek terbaru: website, tools, dan utilitas yang saya bangun.', searchLabel: 'Cari proyek', placeholder: 'Cari proyek...', empty: 'Proyek tidak ditemukan. Coba kata kunci lain.', cats: [['Semua', 'Semua'], ['Website', 'Website'], ['Tools', 'Tools & Utility']] }),
+    render: () => viewList({ title: 'Semua Proyek', lead: 'Kumpulan proyek terbaru: website, tools, dan utilitas yang saya bangun.', searchLabel: 'Cari proyek', placeholder: 'Cari proyek...', empty: 'Proyek tidak ditemukan. Coba kata kunci lain.', cats: [['Semua', 'Semua'], ['Website', 'Website'], ['Tools', 'Tools & Utility'], ['Popular', '🔥 Popular']] }),
     after: () => wireList(databaseProyek, (p, v) => p.nama.toLowerCase().includes(v) || p.layanan.toLowerCase().includes(v), proyekCard) },
   { re: /^\/proyek\/([^/]+)$/, nav: 'proyek', title: m => { const p = databaseProyek.find(x => x.id === m[1]); return (p ? p.nama : 'Detail Proyek') + ' | InuuTyzDev'; }, render: viewDetail },
   { re: /^\/blog$/, nav: 'blog', title: 'Semua Artikel | InuuTyzDev',

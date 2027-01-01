@@ -7,12 +7,12 @@ function wireKartu() {
   const LAPIS = 7; // lapisan penyusun tebal kartu
   const edges = Array.from({ length: LAPIS }, (_, i) => `<i class="kartu-edge" style="transform:translateZ(${i - 3}px)"></i>`).join('');
   stage.innerHTML = `
-    <svg aria-hidden="true"><path class="tali"/><path class="tali-serat"/><path class="tali-jahit"/></svg>
+    <svg aria-hidden="true"><defs><linearGradient id="pita-warna" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="170"><stop offset="0" stop-color="#ff2bd6"/><stop offset=".55" stop-color="#6a1fe0"/><stop offset="1" stop-color="#00f0ff"/></linearGradient></defs><path class="tali" id="tali-jalur"/><path class="tali-serat"/><path class="tali-jahit"/><text class="tali-teks" dy="3.5"><textPath href="#tali-jalur" startOffset="24">INUUTYZDEV // DEV // INUUTYZDEV</textPath></text></svg>
     <div class="kartu-card" tabindex="0" role="button" aria-label="Kartu profil, tekan untuk membalik">
       <div class="kartu-inner">
         ${edges}
-        <div class="kartu-face"><img src="${FOTO}" alt="Foto profil" draggable="false"><i class="kartu-lubang"></i></div>
-        <div class="kartu-face kartu-back"><i class="kartu-lubang"></i><h3>InuuTyzDev</h3><p>Web Developer</p></div>
+        <div class="kartu-face"><img src="${FOTO}" alt="Foto profil" draggable="false"><div class="kartu-nama"><b>InuuTyzDev <i class="fas fa-circle-check"></i></b><span>&lt;web developer /&gt;</span></div><i class="kartu-lubang"></i></div>
+        <div class="kartu-face kartu-back"><i class="kartu-lubang"></i><i class="fas fa-bolt kartu-logo"></i><h3>InuuTyzDev</h3><p>&lt;web developer /&gt;</p><span class="kartu-barcode" aria-hidden="true"></span><small>ACCESS CARD // ID-001</small></div>
       </div>
       <div class="kartu-kait" aria-hidden="true"><i class="kartu-klem"></i><i class="kartu-ring"></i></div>
     </div>

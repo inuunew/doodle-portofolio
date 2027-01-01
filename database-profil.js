@@ -2,7 +2,7 @@
 const dataProfil = {
 "profile": {
     "name": "InuuTyzDev",
-    "bio": "Kreativitas manusia berpadu dengan kecepatan teknologi. Saya mengonsep setiap detail ide dan imajinasi, lalu mengarahkannya bersama AI untuk menciptakan solusi web yang sempurna.",
+    "bio": "Full stack developer yang merancang tampilan, membangun API, dan membawa ide sampai online. Memanfaatkan teknologi terbaru dan teliti di setiap detail.",
                     "image": {
                         "light": "https://files.catbox.moe/tv1rv6.jpeg",
                         "dark": "https://files.catbox.moe/w0lloy.png"
@@ -11,8 +11,8 @@ const dataProfil = {
                 "links": [
                     { "title": "Tentang", "url": "tentang.html" },
                     { "title": "Hubungi Saya", "url": "kontak.html" },
-                    { "title": "InuuTyzDev Provider-Api (Popular Project)", "url": "https://api.inuutyz.web.id" }, 
-                    { "title": "NMT manager Next Gen", "url": "nmt.html" }, 
+                    { "title": "Popular Project (🔥 Unggulan)", "url": "popular.html" }, 
+                    
                     { "title": "List Project Website", "url": "proyek.html" }, 
                     { "title": "Marketplace", "url": "https://digital-market.inuu.my.id" },
                 ], 

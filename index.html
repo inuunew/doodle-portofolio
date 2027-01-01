@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/theme.css">
-<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>try{if(localStorage.getItem('tema-v2')!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body class="mp-open">
 
@@ -21,7 +22,7 @@
   <div class="wrap nav-in">
     <a href="#/" class="brand"><span class="brand-dot"><i class="fas fa-bolt"></i></span>InuuTyzDev</a>
     <nav class="nav-links" aria-label="Menu utama">
-      <a href="#/" data-nav="home">Beranda</a><a href="#/tentang" data-nav="tentang">Tentang</a><a href="#/proyek" data-nav="proyek">Proyek</a><a href="#/blog" data-nav="blog">Blog</a>
+      <a href="#/" data-nav="home">Beranda</a><a href="#/tentang" data-nav="tentang">Tentang</a><a href="#/proyek" data-nav="proyek">Proyek</a><a href="#/blog" data-nav="blog">Blog</a><a href="#/kontak" data-nav="kontak" class="nav-kontak">Hubungi Saya</a>
     </nav>
     <div class="nav-actions">
       <a href="#/kontak" class="btn btn-coral nav-cta" data-nav="kontak" style="padding:.8rem 1.3rem">Hubungi Saya</a>
@@ -63,8 +64,10 @@
 <script src="database-proyek.js"></script>
 <script src="database-blog.js"></script>
 <script src="database-sertifikat.js"></script>
-<script src="api/api.js" onerror="void 0"></script>
 <script src="assets/kartu.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/orbit.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/cyber.js"></script>
 </body>
 </html>
