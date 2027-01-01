@@ -574,3 +574,8 @@ html.dark,body.dark{--ink-soft:#cfe0f5}
 #app .wrap>.tumpuk,#app .wrap>.linimasa{margin-top:calc(1.55rem - var(--m))}
 /* Garis perjalanan hanya dari titik pertama ke titik terakhir */
 .linimasa::before{top:var(--atas,1.65rem);bottom:auto;height:var(--tinggi,0px)}
+
+/* Kata yang disorot (InuuTyzDev): teks menyala, tanpa stabilo */
+#app h1 .mark,html.dark #app h1 .mark{background:none;color:var(--n1);text-shadow:0 0 6px var(--n1),0 0 16px var(--n1)}
+#app h1 .mark{text-decoration:underline;text-decoration-color:var(--lemon);text-decoration-thickness:4px;text-underline-offset:6px}
+html:not(.dark) #app h1 .mark{text-decoration-color:var(--n2)}
