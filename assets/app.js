@@ -188,7 +188,7 @@ function tambahan(judul, data) {
   return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">${judul}</h2><div class="grid g3">${data.map(([t,d],i) => `<article class="card"><div class="card-body"><span class="chip ${w[i]}" style="align-self:flex-start">${i+1}</span><h3>${t}</h3><p class="muted">${d}</p></div></article>`).join('')}</div></div></section>`;
 }
 function faktaSingkat() {
-  const f = [['Sekolah','SMPN 1 Anjatan (kelas 9)'],['Domisili','Jawa Barat'],['Pengalaman','2+ tahun'],['Andalan','HTML · JavaScript · Node.js']];
+  const f = [['Sekolah','SMPN 1 Anjatan (kelas 9)'], ['Nama asli', 'Ibnu Choirul Azzam'],['Domisili','Jawa Barat'],['Pengalaman','2+ tahun']];
   return `<section class="section" style="padding-top:0"><div class="wrap"><h2 style="margin-bottom:1.5rem">Fakta Singkat</h2><div class="card"><div class="card-body">${f.map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:1rem"><span class="muted">${k}</span><b style="text-align:right">${v}</b></div>`).join('')}</div></div></div></section>`;
 }
 const blokBaru = () => tambahan('Yang Bisa Saya Buatkan', [['Website & Landing Page','Profil, portofolio, dan halaman usaha.'],['Aplikasi Web & API','Dashboard dan layanan dengan data sendiri.'],['Bot & Otomasi','Form website yang tersambung ke Telegram.']])
@@ -208,14 +208,14 @@ function viewTentang() {
       <h3>${t}</h3><p class="muted grow">${d}</p>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
     </div></article>`).join('');
-  const stat = (n, l, bg) => `<div class="card" style="background:var(--${bg});color:#14123b"><div class="card-body" style="text-align:center;gap:.2rem"><b style="font:800 clamp(3.2rem,7vw,4.5rem)/1 var(--font-head)">${n}</b><span style="font-weight:700;font-size:1.2rem">${l}</span></div></div>`;
+  const stat = (n, l, bg) => `<div class="card" style="background:transparent;color:var(--ink);border:2px solid var(--n1)"><div class="card-body" style="text-align:center;gap:.2rem"><b style="font:800 clamp(3.2rem,7vw,4.5rem)/1 var(--font-head)">${n}</b><span style="font-weight:700;font-size:1.2rem">${l}</span></div></div>`;
   return `
   <section class="section">
     <div class="wrap" style="display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
       <div class="kartu" id="kartu"></div>
       <div style="display:flex;flex-direction:column;gap:1.5rem">
         <span class="chip lemon" style="align-self:flex-start">Full Stack Developer</span>
-        <h1 style="font-size:var(--fs-h2)">Membangun dari Depan sampai Belakang bersama <span class="mark">InuuTyzDev</span></h1>
+        <h1 style="font-size:var(--fs-h2);margin-top:-.75rem"><span class="mark">InuuTyzDev</span></h1>
         <p class="lead">Saya <strong style="color:var(--ink)">InuuTyzDev</strong>, full stack developer yang mengubah ide menjadi aplikasi yang benar-benar bisa dipakai, mulai dari tampilan, logika server, API, sampai online.</p>
         <p class="muted" style="max-width:62ch">Di sisi frontend saya merancang antarmuka yang cepat dan nyaman di HP. Di sisi backend saya menyusun API dan alur data yang rapi. Setiap proyek adalah kesempatan untuk belajar, memperbaiki, lalu merilis versi yang lebih baik, mengikuti era baru dalam pengembangan web.</p>
         <div><a href="#/kontak" class="btn btn-primary"><i class="fas fa-bolt"></i>Hubungi Saya</a></div>
@@ -411,7 +411,7 @@ function viewKontak() {
   const rows = items.map(([ic, l, v, c]) => `<div style="display:flex;gap:1rem;align-items:center"><span class="chip ${c}" style="width:3.4rem;height:3.4rem;border-radius:50%;justify-content:center;font-size:1.25rem;padding:0;flex-shrink:0"><i class="${ic}"></i></span><div style="min-width:0"><div class="small" style="font-weight:700;color:#b9b5e6">${l}</div><div style="font-weight:700;font-size:1.15rem;overflow-wrap:anywhere">${v}</div></div></div>`).join('');
   return `
   <section class="section"><div class="wrap">
-    <div style="max-width:640px;margin-bottom:3rem"><h1>Hubungi Saya</h1><p class="lead" style="margin-top:1rem">Siap memulai proyek baru? Ceritakan idenya, saya balas lewat Telegram atau email.</p></div>
+    <div style="max-width:640px;margin-bottom:3rem"><h1>Hubungi Saya</h1><p class="lead" style="margin-top:1rem">Siap memulai proyek baru? Ceritakan idenya, saya balas lewat Telegram atau WhatsApp.</p></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
       <div class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)"><div class="card-body" style="gap:1.6rem;padding:clamp(1.6rem,4vw,2.6rem)">${rows}</div></div>
       <div class="card"><div class="card-body" style="padding:clamp(1.6rem,4vw,2.6rem)">
@@ -431,13 +431,36 @@ function wireKontak() {
     e.preventDefault();
     const nama = $('nama').value, email = $('email').value, pesan = $('pesan').value;
     if (!nama || !email || !pesan) { toast('Mohon isi semua kolom!', 'gagal'); return; }
-        const btn = this.querySelector('button'), label = btn.innerText;
+    const btn = this.querySelector('button'), label = btn.innerText;
+    $('opsiWa')?.remove();
+    // Muncul hanya kalau environment Telegram belum diisi
+    const tawarkanWa = () => {
+      const teks = `Halo InuuTyzDev! 👋\nSaya ${nama}, tertarik membahas proyek bersama Anda.\n\n*Kontak saya*\n• Nama: ${nama}\n• Email: ${email}\n\n*Gambaran proyek*\n${pesan}\n\nApakah Anda setuju dengan gambaran yang saya kirim dan mau bekerja sama? Terima kasih 🙏`;
+      const box = document.createElement('div');
+      box.id = 'opsiWa';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(2,3,10,.75)';
+      box.innerHTML = '<div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:1rem;text-align:center;padding:1.6rem;border-radius:16px;border:2px solid var(--n1);box-shadow:var(--shadow-lg);background:var(--paper);color:var(--ink)"><i class="fas fa-circle-info" style="font-size:2.2rem;color:var(--n1)"></i><b style="font-size:1.15rem">Informasi</b><p>Environment belum disetting, kirim via WhatsApp.</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</a><button type="button" class="btn btn-block">Tutup</button></div>';
+      box.querySelector('a').href = 'https://wa.me/6283160556330?text=' + encodeURIComponent(teks);
+      const tutup = () => { box.remove(); removeEventListener('hashchange', tutup); };
+      box.querySelector('button').onclick = tutup;
+      box.querySelector('a').onclick = () => setTimeout(tutup, 300);
+      box.onclick = ev => { if (ev.target === box) tutup(); };
+      addEventListener('hashchange', tutup);
+      document.body.appendChild(box);
+    };
+    if (!location.protocol.startsWith('http')) { tawarkanWa(); return; }
     btn.innerText = 'Mengirim...'; btn.disabled = true;
     fetch('/api/kontak', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nama, email, pesan })
     })
-      .then(r => { if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); } else toast('Gagal mengirim. Pastikan variabel Telegram di Vercel sudah benar.', 'gagal'); })
+      .then(r => {
+        if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); }
+        else if (r.status === 503 || r.status === 404) tawarkanWa();
+        else toast('Gagal mengirim, coba lagi nanti.', 'gagal');
+      })
       .catch(err => { console.error('Error:', err); toast('Terjadi kesalahan koneksi.', 'gagal'); })
       .finally(() => { btn.innerText = label; btn.disabled = false; });
   });
