@@ -411,7 +411,7 @@ function viewKontak() {
   const rows = items.map(([ic, l, v, c]) => `<div style="display:flex;gap:1rem;align-items:center"><span class="chip ${c}" style="width:3.4rem;height:3.4rem;border-radius:50%;justify-content:center;font-size:1.25rem;padding:0;flex-shrink:0"><i class="${ic}"></i></span><div style="min-width:0"><div class="small" style="font-weight:700;color:#b9b5e6">${l}</div><div style="font-weight:700;font-size:1.15rem;overflow-wrap:anywhere">${v}</div></div></div>`).join('');
   return `
   <section class="section"><div class="wrap">
-    <div style="max-width:640px;margin-bottom:3rem"><h1>Hubungi Saya</h1><p class="lead" style="margin-top:1rem">Siap memulai proyek baru? Ceritakan idenya, saya balas lewat Telegram atau email.</p></div>
+    <div style="max-width:640px;margin-bottom:3rem"><h1>Hubungi Saya</h1><p class="lead" style="margin-top:1rem">Siap memulai proyek baru? Ceritakan idenya, saya balas lewat Telegram atau WhatsApp.</p></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
       <div class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)"><div class="card-body" style="gap:1.6rem;padding:clamp(1.6rem,4vw,2.6rem)">${rows}</div></div>
       <div class="card"><div class="card-body" style="padding:clamp(1.6rem,4vw,2.6rem)">
@@ -431,13 +431,36 @@ function wireKontak() {
     e.preventDefault();
     const nama = $('nama').value, email = $('email').value, pesan = $('pesan').value;
     if (!nama || !email || !pesan) { toast('Mohon isi semua kolom!', 'gagal'); return; }
-        const btn = this.querySelector('button'), label = btn.innerText;
+    const btn = this.querySelector('button'), label = btn.innerText;
+    $('opsiWa')?.remove();
+    // Muncul hanya kalau environment Telegram belum diisi
+    const tawarkanWa = () => {
+      const teks = `Halo InuuTyzDev, saya ${nama}.\nEmail: ${email}\n\n${pesan}`;
+      const box = document.createElement('div');
+      box.id = 'opsiWa';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:rgba(2,3,10,.75)';
+      box.innerHTML = '<div style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:1rem;text-align:center;padding:1.6rem;border-radius:16px;border:2px solid var(--n1);box-shadow:var(--shadow-lg);background:var(--paper);color:var(--ink)"><i class="fas fa-circle-info" style="font-size:2.2rem;color:var(--n1)"></i><b style="font-size:1.15rem">Informasi</b><p>Environment belum disetting, kirim via WhatsApp.</p><a class="btn btn-primary btn-block" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Kirim via WhatsApp</a><button type="button" class="btn btn-block">Tutup</button></div>';
+      box.querySelector('a').href = 'https://wa.me/6283160556330?text=' + encodeURIComponent(teks);
+      const tutup = () => { box.remove(); removeEventListener('hashchange', tutup); };
+      box.querySelector('button').onclick = tutup;
+      box.querySelector('a').onclick = () => setTimeout(tutup, 300);
+      box.onclick = ev => { if (ev.target === box) tutup(); };
+      addEventListener('hashchange', tutup);
+      document.body.appendChild(box);
+    };
+    if (!location.protocol.startsWith('http')) { tawarkanWa(); return; }
     btn.innerText = 'Mengirim...'; btn.disabled = true;
     fetch('/api/kontak', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nama, email, pesan })
     })
-      .then(r => { if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); } else toast('Gagal mengirim. Pastikan variabel Telegram di Vercel sudah benar.', 'gagal'); })
+      .then(r => {
+        if (r.ok) { toast('Mantap! Pesan sudah terkirim ke Telegram.'); this.reset(); }
+        else if (r.status === 503 || r.status === 404) tawarkanWa();
+        else toast('Gagal mengirim, coba lagi nanti.', 'gagal');
+      })
       .catch(err => { console.error('Error:', err); toast('Terjadi kesalahan koneksi.', 'gagal'); })
       .finally(() => { btn.innerText = label; btn.disabled = false; });
   });
