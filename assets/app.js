@@ -208,7 +208,7 @@ function viewTentang() {
       <h3>${t}</h3><p class="muted grow">${d}</p>
       <div style="display:flex;flex-wrap:wrap;gap:.5rem">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
     </div></article>`).join('');
-  const stat = (n, l, bg) => `<div class="card" style="background:var(--${bg});color:#14123b"><div class="card-body" style="text-align:center;gap:.2rem"><b style="font:800 clamp(3.2rem,7vw,4.5rem)/1 var(--font-head)">${n}</b><span style="font-weight:700;font-size:1.2rem">${l}</span></div></div>`;
+  const stat = (n, l, bg) => `<div class="card" style="background:transparent;color:var(--ink);border:2px solid var(--n1)"><div class="card-body" style="text-align:center;gap:.2rem"><b style="font:800 clamp(3.2rem,7vw,4.5rem)/1 var(--font-head)">${n}</b><span style="font-weight:700;font-size:1.2rem">${l}</span></div></div>`;
   return `
   <section class="section">
     <div class="wrap" style="display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center">
